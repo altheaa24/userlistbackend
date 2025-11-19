@@ -1,0 +1,88 @@
+<!doctype html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Homepage — User Registration Demo</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+
+        /* Color Palette & Base Styles */
+        :root {
+            /* Background Colors (The new gradient mix) */
+            --background-gradient-start: #e0f2f7; /* Light blue-grey */
+            --background-gradient-end: #fce4ec;   /* Light pink/violet */
+
+            /* Element Colors (Kept from your previous design) */
+            --primary-color: #4a5568;    /* Dark Gray for text */
+            --accent-color: #4c51bf;     /* Deep Indigo Blue */
+            --shadow-color: rgba(0, 0, 0, 0.05);
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            /* **UPDATED BACKGROUND TO GRADIENT** */
+            background: linear-gradient(135deg, var(--background-gradient-start) 0%, var(--background-gradient-end) 100%);
+            /* Centering the content perfectly on the screen */
+            display: flex; 
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+
+        .container {
+            padding: 40px 60px;
+            background: white;
+            border-radius: 16px;
+            /* Shadow adjusted to be slightly more visible against the gradient */
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15); 
+            max-width: 500px;
+            width: 90%;
+        }
+
+        h1 {
+            color: var(--primary-color);
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+            line-height: 1.2;
+        }
+
+        p {
+            color: #718096; /* Subtle Gray */
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
+
+        /* Button Styling */
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            background: var(--accent-color); 
+            color: white; 
+            border-radius: 10px;
+            text-decoration: none; 
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(76, 81, 191, 0.4); 
+            transition: background 0.3s ease, transform 0.2s ease;
+        }
+
+        .btn:hover {
+            background: #3c4199;
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Welcome to the User Registration Demo</h1>
+        <p>This is the starting point for demonstrating user authentication features including login, registration, and managing user data.</p>
+        <a href="{% url 'registration:login_html' %}" class="btn">Go to Login</a>
+    </div>
+</body>
+</html>

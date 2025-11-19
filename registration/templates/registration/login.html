@@ -1,0 +1,154 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Login</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+    :root {
+      --primary-color: #6a0572; 
+      --accent-color: #8c069b;  
+      --background-gradient-start: #e0f2f7;
+      --background-gradient-end: #fce4ec; 
+      --text-color: #333;
+      --card-bg: #ffffff;
+      --input-border: #e0e0e0;
+      --input-focus-border: var(--primary-color);
+      --error-color: #d32f2f;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+      background: linear-gradient(135deg, var(--background-gradient-start) 0%, var(--background-gradient-end) 100%);
+      color: var(--text-color);
+    }
+
+    .card {
+      background: var(--card-bg);
+      padding: 40px;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      width: 360px; 
+      max-width: 90%; 
+      text-align: center; 
+    }
+
+    h2 {
+      font-size: 28px;
+      color: var(--primary-color);
+      margin-bottom: 25px;
+      font-weight: 600;
+    }
+
+    .field {
+      margin-bottom: 18px;
+      text-align: left; /
+    }
+
+    label {
+      display: block;
+      font-weight: 500;
+      margin-bottom: 8px;
+      color: var(--text-color);
+      font-size: 14px;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: calc(100% - 20px); 
+      padding: 12px 10px;
+      border: 1px solid var(--input-border);
+      border-radius: 8px;
+      font-size: 15px;
+      transition: border-color 0.3s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus {
+      border-color: var(--input-focus-border);
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(106, 5, 114, 0.2); 
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: var(--primary-color);
+      color: white;
+      font-weight: 600;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background 0.3s ease, transform 0.2s ease;
+      margin-top: 15px;
+    }
+
+    button:hover {
+      background: var(--accent-color);
+      transform: translateY(-2px);
+    }
+
+    .error {
+      color: var(--error-color);
+      margin-bottom: 15px;
+      font-size: 14px;
+      text-align: center;
+      font-weight: 500;
+    }
+
+    p {
+      margin-top: 25px;
+      font-size: 14px;
+    }
+
+    a {
+      text-decoration: none;
+      color: var(--primary-color);
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    a:hover {
+      color: var(--accent-color);
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>Sign in</h2>
+
+    {% if messages %}
+      {% for msg in messages %}
+        <div class="error">{{ msg }}</div>
+      {% endfor %}
+    {% endif %}
+
+    <form method="post">
+      {% csrf_token %}
+      <div class="field">
+        <label for="id_email">Email</label>
+        <input name="email" id="id_email" type="text" value="{{ email|default:'' }}" required>
+      </div>
+
+      <div class="field">
+        <label for="id_password">Password</label>
+        <input name="password" id="id_password" type="password" required>
+      </div>
+
+      <button type="submit">Login</button>
+    </form>
+
+    <p>
+      <a href="{% url 'homepage' %}">Back to homepage</a>
+    </p>
+  </div>
+</body>
+</html>
